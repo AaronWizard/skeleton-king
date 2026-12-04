@@ -137,9 +137,12 @@ func get_marker_cell(marker_name: StringName) -> Vector2i:
 #endregion Markers
 
 func _clear() -> void:
+	for actor in actors:
+		remove_actor(actor)
+		actor.queue_free()
+
 	_clear_layer(_terrain_layer)
 	_clear_layer(_useable_object_layer)
-	_clear_layer(_actor_layer)
 	_clear_layer(_marker_layer)
 
 

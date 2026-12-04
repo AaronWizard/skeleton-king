@@ -33,7 +33,7 @@ func _ready() -> void:
 		return
 
 	_init_player()
-	_load_map(initial_map_data.instantiate() as DesignMap, player_span_marker)
+	_load_map(initial_map_data, player_span_marker)
 	_run()
 
 
@@ -50,10 +50,18 @@ func _init_player() -> void:
 	_player.remote_transform.remote_path = _camera.get_path()
 
 
-func _load_map(map_data: DesignMap, player_spawn_marker: StringName) -> void:
+func _load_map(packed_map_data: PackedScene,
+		player_spawn_marker: StringName) -> void:
 	_turn_clock.clear()
 
+	if _player.map:
+		assert(_player.map == _map)
+		_map.remove_actor(_player)
+
+	var map_data: DesignMap = packed_map_data.instantiate()
 	_map.load_map(map_data)
+	map_data.free()
+
 	var cell := _map.get_marker_cell(player_spawn_marker)
 	_map.add_actor(_player, cell)
 
