@@ -9,9 +9,9 @@ extends SquareTileObject
 ## marker and, possibly, specified map when they overlap. MapExits block all
 ## other actors.
 
-## The [DesignMap] scene to load. If not set, the player will be sent to a
-## marker on the current map.
-@export var target_map: PackedScene
+## The path to the [DesignMap] scene to load. If not set, the player will be
+## sent to a marker on the current map.
+@export_file("*.tscn") var target_map: String
 
 
 ## Name of the marker on the target map where the player will be placed.
@@ -31,4 +31,21 @@ func _get_configuration_warnings() -> PackedStringArray:
 	var result := PackedStringArray()
 	if not target_marker or target_marker.is_empty():
 		result.append("Target marker not set")
+	return result
+
+
+func load_map() -> DesignMap:
+	if not target_map:
+		return null
+
+	var map_scene := load(target_map) as PackedScene
+	if not map_scene:
+		push_error("Could not load map at '%s'" % target_map)
+		return null
+
+	var result := map_scene.instantiate() as DesignMap
+	if not result:
+		push_error("Scene at '%s' is not a DesignMap" % target_map)
+		return null
+
 	return result

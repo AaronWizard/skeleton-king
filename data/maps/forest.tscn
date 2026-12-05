@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="5_cspjw"]
 [ext_resource type="PackedScene" uid="uid://mpmyg8s0e4mx" path="res://data/actors/designs/skeleton_fighter.tscn" id="5_pieup"]
 [ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="6_sm5yx"]
-[ext_resource type="PackedScene" uid="uid://bdvy4e36gj1mw" path="res://data/maps/crypt.tscn" id="7_4xufy"]
 
 [node name="Forest" type="Node2D" unique_id=988119223]
 y_sort_enabled = true
@@ -102,7 +101,7 @@ y_sort_enabled = true
 [node name="CryptEntrance0" type="Node2D" parent="Exits" unique_id=1106090446]
 position = Vector2(552, 84)
 script = ExtResource("6_sm5yx")
-target_map = ExtResource("7_4xufy")
+target_map = "uid://bdvy4e36gj1mw"
 target_marker = &"CryptEntrance0"
 origin_cell = Vector2i(46, 6)
 origin_colour = Color(0.9544019, 0.60950655, 0, 1)
@@ -111,7 +110,7 @@ metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 [node name="CryptEntrance1" type="Node2D" parent="Exits" unique_id=662130427]
 position = Vector2(564, 84)
 script = ExtResource("6_sm5yx")
-target_map = ExtResource("7_4xufy")
+target_map = "uid://bdvy4e36gj1mw"
 target_marker = &"CryptEntrance1"
 origin_cell = Vector2i(47, 6)
 origin_colour = Color(0.9544019, 0.60950655, 0, 1)

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bj1c22i7ri5rc" path="res://data/useableobjects/designs/wide_door.tscn" id="3_yqfnk"]
 [ext_resource type="PackedScene" uid="uid://gwk50nqgbhdh" path="res://data/useableobjects/designs/torch.tscn" id="4_ri764"]
 [ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="5_ri764"]
-[ext_resource type="PackedScene" uid="uid://c2ix3jhpky8kk" path="res://data/maps/forest.tscn" id="6_bol2m"]
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="7_772ma"]
 
 [node name="Crypt" type="Node2D" unique_id=1953582652]
@@ -68,7 +67,7 @@ y_sort_enabled = true
 [node name="CryptExit0" type="Node2D" parent="Exits" unique_id=811252061]
 position = Vector2(264, 612)
 script = ExtResource("5_ri764")
-target_map = ExtResource("6_bol2m")
+target_map = "uid://c2ix3jhpky8kk"
 target_marker = &"CryptExit0"
 origin_cell = Vector2i(22, 50)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
@@ -76,7 +75,7 @@ metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 [node name="CryptExit1" type="Node2D" parent="Exits" unique_id=666782307]
 position = Vector2(276, 612)
 script = ExtResource("5_ri764")
-target_map = ExtResource("6_bol2m")
+target_map = "uid://c2ix3jhpky8kk"
 target_marker = &"CryptExit1"
 origin_cell = Vector2i(23, 50)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
