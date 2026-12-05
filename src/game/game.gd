@@ -33,6 +33,8 @@ var _player: Actor
 var _turn_clock := TurnClock.new()
 var _interaction_tracker := InteractionTracker.new()
 
+var _pending_exit: MapExit
+
 @onready var _camera := $Camera as BoundedCamera
 @onready var _game_ui := $GameUI as GameUI
 
@@ -45,7 +47,11 @@ func _ready() -> void:
 		return
 
 	_init_player()
-	_load_map(initial_map_data, player_span_marker)
+
+	var map_data := initial_map_data.instantiate() as DesignMap
+	_load_map(map_data, player_span_marker)
+	map_data.free()
+
 	_run()
 
 
@@ -58,21 +64,20 @@ func _init_player() -> void:
 	controller.player_input_requested.connect(_start_player_turn)
 
 	_game_ui.set_player(_player, controller)
-
 	_player.remote_transform.remote_path = _camera.get_path()
 
+	_player.moved.connect(_on_player_moved)
 
-func _load_map(packed_map_data: PackedScene,
-		player_spawn_marker: StringName) -> void:
-	_turn_clock.clear()
+
+func _load_map(map_data: DesignMap, player_spawn_marker: StringName) -> void:
+	#_turn_clock.clear()
+	_pending_exit = null
 
 	if _player.map:
 		assert(_player.map == _map)
 		_map.remove_actor(_player)
 
-	var map_data: DesignMap = packed_map_data.instantiate()
 	_map.load_map(map_data)
-	map_data.free()
 
 	var cell := _map.get_marker_cell(player_spawn_marker)
 	_map.add_actor(_player, cell)
@@ -83,7 +88,17 @@ func _load_map(packed_map_data: PackedScene,
 func _run() -> void:
 	while _player.stats.is_alive:
 		await _turn_clock.take_turn()
+		if _pending_exit:
+			await _switch_map()
 	_no_player_turn_passer.start()
+
+
+func _switch_map() -> void:
+	if _map.animations_running:
+		await _map.animations_finished
+
+	var next_map := _pending_exit.load_map()
+	_load_map(next_map, _pending_exit.target_marker)
 
 
 func _start_player_turn() -> void:
@@ -99,6 +114,12 @@ func _on_map_actor_added(actor: Actor) -> void:
 
 func _on_map_actor_removed(actor: Actor) -> void:
 	_turn_clock.remove_turn_taker(actor.turn_taker)
+
+
+func _on_player_moved(_old_cell: Vector2i) -> void:
+	var exit := _map.get_exit(_player.cell_rect)
+	if exit:
+		_pending_exit = exit
 
 
 func _on_no_player_turn_passer_timeout() -> void:
