@@ -42,6 +42,7 @@ var _animation_tracker := AnimationTracker.new()
 @onready var _terrain_layer := $TerrainLayer as TerrainLayer
 @onready var _useable_object_layer := $UseableObjectLayer as UseableObjectLayer
 @onready var _actor_layer := $ActorLayer as ActorLayer
+@onready var _exit_layer := $ExitLayer as ExitLayer
 @onready var _marker_layer := $MarkerLayer as MarkerLayer
 
 
@@ -62,6 +63,9 @@ func load_map(design_map: DesignMap) -> void:
 		_add_useable_object(object)
 	for actor in design_map.actors:
 		add_actor(actor, actor.origin_cell)
+
+	for exit in design_map.exits:
+		_exit_layer.add_child(exit)
 	for marker in design_map.markers:
 		_marker_layer.add_child(marker)
 
@@ -124,6 +128,13 @@ func get_useable_object_on_cell(cell: Vector2i) -> UseableObject:
 
 func get_terrain(cell: Vector2i) -> Terrain:
 	return _terrain_layer.get_terrain(cell)
+
+#region Exits
+
+func get_exit(rect: Rect2i) -> MapExit:
+	return _exit_layer.get_overlapping_exit(rect)
+
+#endregion
 
 #region Markers
 
