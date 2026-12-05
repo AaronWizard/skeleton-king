@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      showgrid="true"
-     inkscape:zoom="17.6"
-     inkscape:cx="4.0625"
-     inkscape:cy="6.1079545"
+     inkscape:zoom="35.2"
+     inkscape:cx="11.946023"
+     inkscape:cy="7.4289773"
      inkscape:window-width="1636"
      inkscape:window-height="1178"
      inkscape:window-x="177"
@@ -51,18 +51,17 @@
        visible="true" />
   </sodipodi:namedview>
   <path
-     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
-     d="m 0.32999999,0.12 0,-0.06 H 0.06 v 0.35999999 h 0.26999999 l 0,-0.06"
-     id="path2"
-     sodipodi:nodetypes="cccccc" />
+     style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#4b70ea;stroke-miterlimit:5;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+     d="M 0.02929688,0.02929688 V 0.44921875 H 0.359375 V 0.359375 h -0.0585938 v 0.03125 H 0.08984375 V 0.08984375 h 0.2109375 V 0.11914062 H 0.359375 V 0.02929688 Z"
+     id="path2" />
   <path
-     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
-     d="m 0.20999999,0.23999999 0.21,0"
+     style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#4b70ea;stroke-miterlimit:5;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+     d="m 0.21,0.21 v 0.06 l 0.17999999,0 V 0.21 Z"
      id="path3"
-     sodipodi:nodetypes="cc" />
+     sodipodi:nodetypes="ccccc" />
   <path
-     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
-     d="M 0.34506619,0.1626556 0.43372849,0.24 0.34446354,0.3149338"
+     style="baseline-shift:baseline;display:inline;overflow:visible;opacity:1;vector-effect:none;fill:#4b70ea;stroke-miterlimit:5;enable-background:accumulate;stop-color:#000000;stop-opacity:1"
+     d="m 0.35999999,0.15 v 0.18 l 0.12,-0.09 z"
      id="path4"
-     sodipodi:nodetypes="ccc" />
+     sodipodi:nodetypes="cccc" />
 </svg>
