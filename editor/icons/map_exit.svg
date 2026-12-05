@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   fill="#000000"
+   width="16"
+   height="16"
+   viewBox="0 0 0.48 0.48"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="map_exit.svg"
+   inkscape:version="1.4.4 (dcaf3e7d, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="true"
+     inkscape:zoom="17.6"
+     inkscape:cx="4.0625"
+     inkscape:cy="6.1079545"
+     inkscape:window-width="1636"
+     inkscape:window-height="1178"
+     inkscape:window-x="177"
+     inkscape:window-y="25"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="0.03"
+       spacingy="0.03"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="4"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <path
+     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
+     d="m 0.32999999,0.12 0,-0.06 H 0.06 v 0.35999999 h 0.26999999 l 0,-0.06"
+     id="path2"
+     sodipodi:nodetypes="cccccc" />
+  <path
+     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
+     d="m 0.20999999,0.23999999 0.21,0"
+     id="path3"
+     sodipodi:nodetypes="cc" />
+  <path
+     style="fill:none;stroke:#4b70ea;stroke-width:0.06;stroke-miterlimit:5;stroke-dasharray:none;stroke-opacity:1"
+     d="M 0.34506619,0.1626556 0.43372849,0.24 0.34446354,0.3149338"
+     id="path4"
+     sodipodi:nodetypes="ccc" />
+</svg>
