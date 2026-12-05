@@ -1,13 +1,25 @@
 class_name Game
 extends Node
 
+## The main game scene.
+##
+## The main game scene. Keeps track of the player, current map, and overall game
+## state.
+
 const _PLAYER_NODE_NAME := "Player"
 
+## The [DesignMap] to load on game start.
 @export var initial_map_data: PackedScene
+
+## The initial map marker to place the player actor at. The player's origin cell
+## is set to the marker's origin cell.
 @export var player_span_marker: StringName
+
+## The actor data to initialize the player actor with.
 @export var player_data: ActorData
 
 
+## The player's current map.
 var map: Map:
 	get:
 		return _map
