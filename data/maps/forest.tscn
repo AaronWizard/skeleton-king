@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://gwk50nqgbhdh" path="res://data/useableobjects/designs/torch.tscn" id="4_pq1sv"]
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="5_cspjw"]
 [ext_resource type="PackedScene" uid="uid://mpmyg8s0e4mx" path="res://data/actors/designs/skeleton_fighter.tscn" id="5_pieup"]
+[ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="6_sm5yx"]
+[ext_resource type="PackedScene" uid="uid://bdvy4e36gj1mw" path="res://data/maps/crypt.tscn" id="7_4xufy"]
 
 [node name="Forest" type="Node2D" unique_id=988119223]
 y_sort_enabled = true
@@ -94,6 +96,27 @@ position = Vector2(600, 156)
 origin_cell = Vector2i(50, 12)
 grid_colour = Color(0.93333334, 0.50980395, 0.93333334, 1)
 
+[node name="Exits" type="Node2D" parent="." unique_id=693645613]
+y_sort_enabled = true
+
+[node name="CryptEntrance0" type="Node2D" parent="Exits" unique_id=1106090446]
+position = Vector2(552, 84)
+script = ExtResource("6_sm5yx")
+target_map = ExtResource("7_4xufy")
+target_marker = &"CryptEntrance0"
+origin_cell = Vector2i(46, 6)
+origin_colour = Color(0.9544019, 0.60950655, 0, 1)
+metadata/_custom_type_script = "uid://dr64nqci3ifhy"
+
+[node name="CryptEntrance1" type="Node2D" parent="Exits" unique_id=662130427]
+position = Vector2(564, 84)
+script = ExtResource("6_sm5yx")
+target_map = ExtResource("7_4xufy")
+target_marker = &"CryptEntrance1"
+origin_cell = Vector2i(47, 6)
+origin_colour = Color(0.9544019, 0.60950655, 0, 1)
+metadata/_custom_type_script = "uid://dr64nqci3ifhy"
+
 [node name="Markers" type="Node2D" parent="." unique_id=1699824748]
 y_sort_enabled = true
 
@@ -101,4 +124,16 @@ y_sort_enabled = true
 position = Vector2(552, 264)
 script = ExtResource("5_cspjw")
 origin_cell = Vector2i(46, 21)
+metadata/_custom_type_script = "uid://cwbs47ncovgtb"
+
+[node name="CryptExit0" type="Node2D" parent="Markers" unique_id=226632895]
+position = Vector2(552, 96)
+script = ExtResource("5_cspjw")
+origin_cell = Vector2i(46, 7)
+metadata/_custom_type_script = "uid://cwbs47ncovgtb"
+
+[node name="CryptExit1" type="Node2D" parent="Markers" unique_id=1104398175]
+position = Vector2(564, 96)
+script = ExtResource("5_cspjw")
+origin_cell = Vector2i(47, 7)
 metadata/_custom_type_script = "uid://cwbs47ncovgtb"
