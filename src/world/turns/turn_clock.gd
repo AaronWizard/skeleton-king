@@ -27,6 +27,9 @@ func clear() -> void:
 
 
 func take_turn() -> bool:
+	if _turn_takers.is_empty():
+		return true
+
 	var turn_taker := _turn_takers[_current_index]
 
 	turn_taker.start_turn.call_deferred()
