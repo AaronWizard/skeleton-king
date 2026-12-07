@@ -3,6 +3,9 @@ extends AbilityEffect
 
 
 func run(data: AbilityData) -> void:
+	if not data.target_actor or not data.target_actor.stats.is_alive:
+		return
+
 	data.target_actor.stats.stamina -= data.source_actor.stats.attack
 
 	data.target_actor.remote_transform.update_position = false
@@ -14,6 +17,9 @@ func run(data: AbilityData) -> void:
 
 
 func utility_score(data: AbilityData) -> float:
+	if not data.target_actor or not data.target_actor.stats.is_alive:
+		return 0.0
+
 	var initial_stamina := data.target_actor.stats.stamina
 	var final_stamina := maxi(
 			0, initial_stamina - data.source_actor.stats.attack)
