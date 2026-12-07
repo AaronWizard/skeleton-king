@@ -9,6 +9,9 @@ var terrain_library: TerrainLibrary
 
 var mouse_cell: Vector2i:
 	get:
+		if get_child_count() == 0:
+			return Vector2i.ZERO
+
 		var tilemap := get_child(0) as TileMapLayer
 		var mouse_pos := tilemap.get_local_mouse_position()
 		var result := tilemap.local_to_map(mouse_pos)
@@ -82,11 +85,17 @@ func actor_can_enter_cell(actor: Actor, cell: Vector2i) -> bool:
 
 
 func _get_terrain_name(cell: Vector2i) -> StringName:
+	var result := &""
+
 	var layers := get_children()
 	layers.reverse()
 	for layer: TileMapLayer in layers:
 		var tile_data := layer.get_cell_tile_data(cell)
 		if tile_data and tile_data.has_custom_data(_TERRAIN_DATA_LAYER_NAME):
-			return tile_data.get_custom_data(_TERRAIN_DATA_LAYER_NAME) \
-					as StringName
-	return &""
+			var terrain_name := tile_data.get_custom_data(
+					_TERRAIN_DATA_LAYER_NAME) as StringName
+			if terrain_library.library.has(terrain_name):
+				result = terrain_name
+				break
+
+	return result
