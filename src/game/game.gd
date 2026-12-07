@@ -114,6 +114,8 @@ func _on_map_actor_added(actor: Actor) -> void:
 
 func _on_map_actor_removed(actor: Actor) -> void:
 	_turn_clock.remove_turn_taker(actor.turn_taker)
+	if actor != _player:
+		actor.queue_free()
 
 
 func _on_player_moved(_old_cell: Vector2i) -> void:
