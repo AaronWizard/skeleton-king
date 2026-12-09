@@ -13,7 +13,7 @@ const _PLAYER_NODE_NAME := "Player"
 
 ## The initial map marker to place the player actor at. The player's origin cell
 ## is set to the marker's origin cell.
-@export var player_span_marker: StringName
+@export var initial_player_spawn_marker: StringName
 
 ## The actor data to initialize the player actor with.
 @export var player_data: ActorData
@@ -45,7 +45,7 @@ func _ready() -> void:
 	if not initial_map_data:
 		push_error("initial_map_data not set")
 		return
-	if not player_span_marker:
+	if not initial_player_spawn_marker:
 		push_error("player_span_marker not set")
 		return
 	if not player_data:
@@ -55,7 +55,7 @@ func _ready() -> void:
 	_init_player()
 
 	var map_data := initial_map_data.instantiate() as DesignMap
-	_load_map(map_data, player_span_marker)
+	_load_map(map_data, initial_player_spawn_marker)
 	map_data.free()
 
 	_run()
