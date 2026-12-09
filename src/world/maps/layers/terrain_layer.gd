@@ -21,6 +21,7 @@ var mouse_cell: Vector2i:
 var _rect := Rect2i(Vector2i.ZERO, Vector2i(-1, -1))
 var _tile_size := Vector2i(-1, -1)
 
+
 func update_dimensions() -> void:
 	_rect = Rect2i()
 	_tile_size = Vector2i()
@@ -28,17 +29,11 @@ func update_dimensions() -> void:
 	var top_layer := get_children().back() as TileMapLayer
 	if top_layer:
 		_tile_size = top_layer.tile_set.tile_size
+		_rect = top_layer.get_used_rect()
 
-	_rect.size = Vector2.ZERO
-	var size_set := false
 	for layer: TileMapLayer in get_children():
-		var layer_rect := layer.get_used_rect()
-		var layer_size := Rect2i(layer_rect.position, layer_rect.size)
-		if size_set:
-			_rect = _rect.merge(layer_size)
-		else:
-			_rect = layer_size
-			size_set = true
+		if (layer != top_layer) and layer.get_used_rect():
+			_rect = _rect.merge(layer.get_used_rect())
 
 
 func get_pixel_rect() -> Rect2i:
