@@ -45,6 +45,12 @@ func _ready() -> void:
 	if not initial_map_data:
 		push_error("initial_map_data not set")
 		return
+	if not player_span_marker:
+		push_error("player_span_marker not set")
+		return
+	if not player_data:
+		push_error("player_data not set")
+		return
 
 	_init_player()
 
