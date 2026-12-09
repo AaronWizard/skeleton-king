@@ -65,32 +65,32 @@ y_sort_enabled = true
 y_sort_enabled = true
 
 [node name="CryptExit0" type="Node2D" parent="Exits" unique_id=811252061]
-position = Vector2(264, 612)
+position = Vector2(264, 600)
 script = ExtResource("5_ri764")
 target_map = "uid://c2ix3jhpky8kk"
 target_marker = &"CryptExit0"
-origin_cell = Vector2i(22, 50)
+origin_cell = Vector2i(22, 49)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 
 [node name="CryptExit1" type="Node2D" parent="Exits" unique_id=666782307]
-position = Vector2(276, 612)
+position = Vector2(276, 600)
 script = ExtResource("5_ri764")
 target_map = "uid://c2ix3jhpky8kk"
 target_marker = &"CryptExit1"
-origin_cell = Vector2i(23, 50)
+origin_cell = Vector2i(23, 49)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 
 [node name="Markers" type="Node2D" parent="." unique_id=1193259028]
 y_sort_enabled = true
 
 [node name="CryptEntrance0" type="Node2D" parent="Markers" unique_id=151905244]
-position = Vector2(264, 600)
+position = Vector2(264, 588)
 script = ExtResource("7_772ma")
-origin_cell = Vector2i(22, 49)
+origin_cell = Vector2i(22, 48)
 metadata/_custom_type_script = "uid://cwbs47ncovgtb"
 
 [node name="CryptEntrance1" type="Node2D" parent="Markers" unique_id=1230217157]
-position = Vector2(276, 600)
+position = Vector2(276, 588)
 script = ExtResource("7_772ma")
-origin_cell = Vector2i(23, 49)
+origin_cell = Vector2i(23, 48)
 metadata/_custom_type_script = "uid://cwbs47ncovgtb"
