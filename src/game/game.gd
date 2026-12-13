@@ -25,7 +25,7 @@ var map: Map:
 		return _map
 
 
-@onready var _map := $Map as Map
+@onready var _map: Map = $Map
 
 
 var _player: Actor
@@ -35,10 +35,10 @@ var _interaction_tracker := InteractionTracker.new()
 
 var _pending_exit: MapExit
 
-@onready var _camera := $Camera as BoundedCamera
-@onready var _game_ui := $GameUI as GameUI
+@onready var _camera: BoundedCamera = $Camera
+@onready var _game_ui: GameUI = $GameUI
 
-@onready var _no_player_turn_passer := $NoPlayerTurnPasser as Timer
+@onready var _no_player_turn_passer: Timer = $NoPlayerTurnPasser
 
 
 func _ready() -> void:

@@ -11,11 +11,11 @@ const _ACTION_USE_NAME := "Use"
 const _ACTION_USE_TARGETING_CONFIG := preload("uid://d0vwau5s8b80u") \
 		as TargetingConfig
 
-@onready var _targeting_grid := $TargetingGrid as TargetingGrid
-@onready var _player_input := $PlayerInput as PlayerInput
+@onready var _targeting_grid: TargetingGrid = $TargetingGrid
+@onready var _player_input: PlayerInput = $PlayerInput
 
-@onready var _action_buttons := %ActionButtons as ActionButtons
-@onready var _action_info := %ActionInfo as ActionInfo
+@onready var _action_buttons: ActionButtons = %ActionButtons
+@onready var _action_info: ActionInfo = %ActionInfo
 
 var _player: Actor
 var _controller: PlayerController

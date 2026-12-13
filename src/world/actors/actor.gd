@@ -57,8 +57,8 @@ var _stats: Stats
 var _abilities := ActorAbilities.new(self)
 var _controller: ActorController
 
-@onready var _sprite := $ActorSprite as ActorSprite
-@onready var _stamina_bar := %StaminaBar as Range
+@onready var _sprite: ActorSprite = $ActorSprite
+@onready var _stamina_bar: Range = %StaminaBar
 
 
 static func create_actor(p_data: ActorData) -> Actor:

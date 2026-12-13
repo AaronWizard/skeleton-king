@@ -3,8 +3,8 @@ extends Control
 
 signal cancelled
 
-@onready var _label := %Label as Label
-@onready var _no_valid_targets_panel := %NoValidTargetsPanel as Control
+@onready var _label: Label = %Label
+@onready var _no_valid_targets_panel: Control = %NoValidTargetsPanel
 
 
 func set_action(action_name: String, no_valid_targets: bool) -> void:

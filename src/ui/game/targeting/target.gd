@@ -4,10 +4,10 @@ extends RectTileObject
 
 signal moved
 
-@onready var _nw := $NWSprite as Node2D
-@onready var _ne := $NESprite as Node2D
-@onready var _se := $SESprite as Node2D
-@onready var _sw := $SWSprite as Node2D
+@onready var _nw: Node2D = $NWSprite
+@onready var _ne: Node2D = $NESprite
+@onready var _se: Node2D = $SESprite
+@onready var _sw: Node2D = $SWSprite
 
 var _actor: Actor = null
 var _targeting_data: TargetingData = null

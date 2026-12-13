@@ -39,11 +39,11 @@ var events: MapEvents:
 var _map_events := MapEvents.new()
 var _animation_tracker := AnimationTracker.new()
 
-@onready var _terrain_layer := $TerrainLayer as TerrainLayer
-@onready var _useable_object_layer := $UseableObjectLayer as UseableObjectLayer
-@onready var _actor_layer := $ActorLayer as ActorLayer
-@onready var _exit_layer := $ExitLayer as ExitLayer
-@onready var _marker_layer := $MarkerLayer as MarkerLayer
+@onready var _terrain_layer: TerrainLayer = $TerrainLayer
+@onready var _useable_object_layer: UseableObjectLayer = $UseableObjectLayer
+@onready var _actor_layer: ActorLayer = $ActorLayer
+@onready var _exit_layer: ExitLayer = $ExitLayer
+@onready var _marker_layer: MarkerLayer = $MarkerLayer
 
 
 func _ready() -> void:

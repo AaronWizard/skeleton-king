@@ -4,10 +4,10 @@ extends Node2D
 
 @export var game: Game
 
-@onready var _mouse_info := $MouseInfo as Node2D
+@onready var _mouse_info: Node2D = $MouseInfo
 
-@onready var _actor_name := %ActorName as Label
-@onready var _mouse_cell := %MouseCell as Label
+@onready var _actor_name: Label = %ActorName
+@onready var _mouse_cell: Label = %MouseCell
 
 
 func _ready() -> void:

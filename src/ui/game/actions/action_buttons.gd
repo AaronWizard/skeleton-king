@@ -4,8 +4,8 @@ extends HBoxContainer
 signal ability_selected(ability: Ability)
 signal use_object_selected
 
-@onready var _ability_buttons := %AbilityButtons as AbilityButtons
-@onready var _other_actions := %OtherActions as Control
+@onready var _ability_buttons: AbilityButtons = %AbilityButtons
+@onready var _other_actions: Control = %OtherActions
 
 
 var can_use_objects: bool:

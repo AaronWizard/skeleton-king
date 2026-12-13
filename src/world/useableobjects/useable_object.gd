@@ -39,7 +39,7 @@ var current_state: UseableObjectState:
 		return result
 
 
-@onready var _sprite := $Sprite as Sprite2D
+@onready var _sprite: Sprite2D = $Sprite
 
 var _map_tracker := ParentMapTracker.new(self)
 

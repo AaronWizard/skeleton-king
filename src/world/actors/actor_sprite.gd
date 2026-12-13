@@ -89,8 +89,8 @@ var _offset_direction := Vector2.ZERO
 var _offset_distance := 0.0
 var _animation_playing := false
 
-@onready var _sprite := $Sprite as Sprite2D
-@onready var _animation_player := $AnimationPlayer as AnimationPlayer
+@onready var _sprite: Sprite2D = $Sprite
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 
 
 func reset_offset() -> void:

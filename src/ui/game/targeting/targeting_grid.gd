@@ -9,9 +9,9 @@ const _SOURCE_ID_AOE := 1
 const _ATLAS_COORD_TARGET_RANGE := Vector2i.ZERO
 const _ATLAS_COORD_AOE := Vector2i.ZERO
 
-@onready var _target_range := $TargetRange as TileMapLayer
-@onready var _aoe := $AOE as TileMapLayer
-@onready var _target := $Target as Target
+@onready var _target_range: TileMapLayer = $TargetRange
+@onready var _aoe: TileMapLayer = $AOE
+@onready var _target: Target = $Target
 
 var _targeting_data: TargetingData = null
 
