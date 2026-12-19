@@ -83,17 +83,14 @@ origin_cell = Vector2i(45, 10)
 [node name="SkeletonFighter2" parent="Actors" unique_id=1993838803 instance=ExtResource("5_pieup")]
 position = Vector2(516, 156)
 origin_cell = Vector2i(43, 12)
-grid_colour = Color(0.93333334, 0.50980395, 0.93333334, 1)
 
 [node name="SkeletonFighter3" parent="Actors" unique_id=124712788 instance=ExtResource("5_pieup")]
 position = Vector2(576, 132)
 origin_cell = Vector2i(48, 10)
-grid_colour = Color(0.93333334, 0.50980395, 0.93333334, 1)
 
 [node name="SkeletonFighter4" parent="Actors" unique_id=907523468 instance=ExtResource("5_pieup")]
 position = Vector2(600, 156)
 origin_cell = Vector2i(50, 12)
-grid_colour = Color(0.93333334, 0.50980395, 0.93333334, 1)
 
 [node name="Exits" type="Node2D" parent="." unique_id=693645613]
 y_sort_enabled = true
@@ -104,7 +101,6 @@ script = ExtResource("6_sm5yx")
 target_map = "uid://bdvy4e36gj1mw"
 target_marker = &"CryptEntrance0"
 origin_cell = Vector2i(46, 6)
-origin_colour = Color(0.9544019, 0.60950655, 0, 1)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 
 [node name="CryptEntrance1" type="Node2D" parent="Exits" unique_id=662130427]
@@ -113,7 +109,6 @@ script = ExtResource("6_sm5yx")
 target_map = "uid://bdvy4e36gj1mw"
 target_marker = &"CryptEntrance1"
 origin_cell = Vector2i(47, 6)
-origin_colour = Color(0.9544019, 0.60950655, 0, 1)
 metadata/_custom_type_script = "uid://dr64nqci3ifhy"
 
 [node name="Markers" type="Node2D" parent="." unique_id=1699824748]

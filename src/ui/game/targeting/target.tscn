@@ -138,6 +138,7 @@ _data = {
 [node name="Target" type="Node2D" unique_id=1840973967]
 position = Vector2(0, 12)
 script = ExtResource("1_ya1ya")
+show_grid_in_game = Rect2i(0, 0, 0, 0)
 metadata/_custom_type_script = "uid://cur0e7bh4a3o5"
 
 [node name="NWSprite" type="Sprite2D" parent="." unique_id=1029228773]

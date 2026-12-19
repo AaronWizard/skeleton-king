@@ -49,3 +49,11 @@ func load_map() -> DesignMap:
 		return null
 
 	return result
+
+
+func _grid_colour() -> Color:
+	return Color.REBECCA_PURPLE
+
+
+func _origin_colour() -> Color:
+	return Color.MEDIUM_ORCHID

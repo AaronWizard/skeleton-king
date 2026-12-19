@@ -48,22 +48,6 @@ extends Node2D
 
 @export_group("Editor")
 
-## The colour of the grid outlines.
-@export var grid_colour := Color.CORNFLOWER_BLUE:
-	set(value):
-		if grid_colour != value:
-			grid_colour = value
-			queue_redraw()
-
-
-## The colour of the outlines surrounding the origin cell.
-@export var origin_colour := Color.VIOLET:
-	set(value):
-		if origin_colour != value:
-			origin_colour = value
-			queue_redraw()
-
-
 ## Whether or not to show the grid in-game.
 @export var show_grid_in_game := false:
 	set(value):
@@ -108,19 +92,19 @@ func _draw() -> void:
 		var line_x := x * tile_size.x
 		var line_y_end := -_cell_size.y * tile_size.y
 		draw_line(
-			Vector2(line_x, 0), Vector2(line_x, line_y_end), grid_colour
+			Vector2(line_x, 0), Vector2(line_x, line_y_end), _grid_colour()
 		)
 	for y in range(_cell_size.y + 1):
 		var line_x_end := _cell_size.x * tile_size.x
 		var line_y := (y - _cell_size.y) * tile_size.y
 		draw_line(
-			Vector2(0, line_y), Vector2(line_x_end, line_y), grid_colour
+			Vector2(0, line_y), Vector2(line_x_end, line_y), _grid_colour()
 		)
 
 	var origin_rect := Rect2(
 		Vector2(0, -_cell_size.y * tile_size.y), tile_size
 	)
-	draw_rect(origin_rect, origin_colour, false)
+	draw_rect(origin_rect, _origin_colour(), false)
 
 
 ## Checks if [param cell] is covered by the tile object.
@@ -148,6 +132,7 @@ func get_rect_at_cell(cell: Vector2i) -> Rect2i:
 func _set_position(new_origin_cell: Vector2i) -> void:
 	position = (new_origin_cell + Vector2i(0, _cell_size.y)) * tile_size
 
+#region Internally used
 
 ## Gets the width and height in cells.[br]
 ## [br]
@@ -170,6 +155,9 @@ func _set_cell_size(size: Vector2i) -> void:
 		_cell_size_changed()
 		queue_redraw()
 
+#endregion Internally used
+
+#region Size changes
 
 ## Called when the origin cell changed.[br]
 ## [br]
@@ -190,3 +178,23 @@ func _tile_size_changed() -> void:
 ## Can be overridden.
 func _cell_size_changed() -> void:
 	pass
+
+#endregion Size changes
+
+#region Editor
+
+## The colour of the grid outlines in the editor.[br]
+## [br]
+## Can be overridden.
+func _grid_colour() -> Color:
+	return Color.BLUE
+
+
+## The colour of the outlines surrounding the origin cell in the editor.[br]
+## [br]
+## Can be overridden.
+func _origin_colour() -> Color:
+	return Color.CORNFLOWER_BLUE
+
+
+#endregion Editor

@@ -71,3 +71,11 @@ func _position_sprite() -> void:
 	if not is_node_ready():
 		await ready
 	_sprite.position = pixel_centre
+
+
+func _grid_colour() -> Color:
+	return Color.ORANGE
+
+
+func _origin_colour() -> Color:
+	return Color.YELLOW
