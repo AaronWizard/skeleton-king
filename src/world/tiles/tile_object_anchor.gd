@@ -23,6 +23,13 @@ extends Node2D
 var _tile_object: TileObject
 
 
+func _get_configuration_warnings() -> PackedStringArray:
+	var result := PackedStringArray()
+	if get_parent() is not TileObject:
+		result.append('Parent is not a TileObject')
+	return result
+
+
 func _enter_tree() -> void:
 	_tile_object = get_parent() as TileObject
 	if _tile_object:
