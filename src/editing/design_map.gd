@@ -70,6 +70,8 @@ func _get_configuration_warnings() -> PackedStringArray:
 	_check_layer(_LAYER_NAME_EXITS, "", MapExit, result)
 	_check_layer(_LAYER_NAME_MARKERS, "", SquareTileObject, result)
 
+	_check_tilesets(result)
+
 	return result
 
 
@@ -90,6 +92,24 @@ func _check_layer(layer_name: String, expected_class: String,
 				)
 	else:
 		warnings.append("No Node2D child named '%s'" % layer_name)
+
+
+func _check_tilesets(warnings: PackedStringArray) -> void:
+	var layer := get_node(_LAYER_NAME_TERRAIN)
+	for c: TileMapLayer in layer.get_children():
+		if not c.tile_set:
+			warnings.append("TileSet not set for '%s'" % c.name)
+		elif not c.tile_set.has_custom_data_layer_by_name(
+				TerrainLayer.TERRAIN_DATA_LAYER_NAME):
+			warnings.append(
+				"'%s' does not have custom data layer '%s'" \
+				% [c.name, TerrainLayer.TERRAIN_DATA_LAYER_NAME]
+			)
+		elif c.tile_set.tile_size != TileObject.TILE_SIZE:
+			warnings.append(
+				"'%s' does not have tile size '%.v'" \
+				% [c.name, TileObject.TILE_SIZE]
+			)
 
 
 func _init_node(layer_name: String, index: int) -> void:

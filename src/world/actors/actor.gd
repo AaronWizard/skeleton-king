@@ -72,13 +72,6 @@ static func are_enemies(actor_a: Actor, actor_b: Actor) -> bool:
 			and (actor_a.data.faction != actor_b.data.faction)
 
 
-func _ready() -> void:
-	dimensions_changed.connect(
-		func():
-			_sprite.tile_size = tile_size
-	)
-
-
 func _origin_cell_changed(old_cell: Vector2i) -> void:
 	moved.emit(old_cell)
 

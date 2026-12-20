@@ -2,7 +2,7 @@
 class_name TerrainLayer
 extends Node2D
 
-const _TERRAIN_DATA_LAYER_NAME := "terrain"
+const TERRAIN_DATA_LAYER_NAME := "terrain"
 
 var terrain_library: TerrainLibrary
 
@@ -19,16 +19,13 @@ var mouse_cell: Vector2i:
 
 
 var _rect := Rect2i(Vector2i.ZERO, Vector2i(-1, -1))
-var _tile_size := Vector2i(-1, -1)
 
 
 func update_dimensions() -> void:
 	_rect = Rect2i()
-	_tile_size = Vector2i()
 
 	var top_layer := get_children().back() as TileMapLayer
 	if top_layer:
-		_tile_size = top_layer.tile_set.tile_size
 		_rect = top_layer.get_used_rect()
 
 	for layer: TileMapLayer in get_children():
@@ -38,8 +35,8 @@ func update_dimensions() -> void:
 
 func get_pixel_rect() -> Rect2i:
 	var result := get_cell_rect()
-	result.position *= _tile_size
-	result.size *= _tile_size
+	result.position *= TileObject.TILE_SIZE
+	result.size *= TileObject.TILE_SIZE
 	return result
 
 
@@ -86,9 +83,9 @@ func _get_terrain_name(cell: Vector2i) -> StringName:
 	layers.reverse()
 	for layer: TileMapLayer in layers:
 		var tile_data := layer.get_cell_tile_data(cell)
-		if tile_data and tile_data.has_custom_data(_TERRAIN_DATA_LAYER_NAME):
+		if tile_data and tile_data.has_custom_data(TERRAIN_DATA_LAYER_NAME):
 			var terrain_name := tile_data.get_custom_data(
-					_TERRAIN_DATA_LAYER_NAME) as StringName
+					TERRAIN_DATA_LAYER_NAME) as StringName
 			if terrain_library.library.has(terrain_name):
 				result = terrain_name
 				break

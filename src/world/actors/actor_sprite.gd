@@ -47,14 +47,6 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_sprite.flip_h = value == Facing.WEST
 
 
-@export var tile_size := Vector2i(12, 12):
-	set(value):
-		tile_size = value
-		if not is_node_ready():
-			await ready
-		_set_cell_offset()
-
-
 @export var cell_offset: Vector2:
 	get:
 		return _offset_direction * _offset_distance
@@ -112,7 +104,8 @@ func play_standard_anim(anim: StandardAnims) -> void:
 func _set_cell_offset() -> void:
 	if not is_node_ready():
 		await ready
-	_sprite.position = offset_direction * offset_distance * Vector2(tile_size)
+	_sprite.position = offset_direction * offset_distance \
+			* Vector2(TileObject.TILE_SIZE)
 
 
 func _set_facing_from_offset_direction() -> void:
@@ -134,11 +127,3 @@ func _signal_anim_end() -> void:
 
 func _signal_action_frame() -> void:
 	action_frame_reached.emit()
-
-
-func _tile_size_changed() -> void:
-	_set_cell_offset()
-
-
-func _cell_size_changed() -> void:
-	_set_cell_offset()

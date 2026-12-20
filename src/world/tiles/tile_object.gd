@@ -14,9 +14,10 @@ extends Node2D
 ## Emitted when the object's cell size or tile size changes.
 signal dimensions_changed
 
-#region Exports
+## Size in pixels of the tiles the object aligns itself with.
+const TILE_SIZE := Vector2i(12, 12)
 
-@export_group("Position and size")
+#region Exports
 
 ## The object's [b]top left[/b] cell.[br]
 ## [br]
@@ -24,7 +25,7 @@ signal dimensions_changed
 @export var origin_cell: Vector2i:
 	get:
 		@warning_ignore("integer_division")
-		return (Vector2i(position) / tile_size) - Vector2i(0, _cell_size.y)
+		return (Vector2i(position) / TILE_SIZE) - Vector2i(0, _cell_size.y)
 	set(value):
 		var old_cell := origin_cell
 
@@ -33,22 +34,6 @@ signal dimensions_changed
 		if old_cell != origin_cell:
 			_origin_cell_changed(old_cell)
 
-
-## The size in pixels of the grid cells the tile object is aligned to.
-@export var tile_size := Vector2i(12, 12):
-	set(value):
-		var old_size := tile_size
-		var current_origin := origin_cell
-
-		tile_size = value.maxi(1)
-
-		_set_position(current_origin)
-		if old_size != tile_size:
-			dimensions_changed.emit()
-			queue_redraw()
-
-
-@export_group("Editor")
 
 ## Whether or not to show the grid in-game.
 @export var show_grid_in_game := false:
@@ -78,7 +63,7 @@ var cell_rect: Rect2i:
 ## When [param anchor] is (0, 0), get the object's top left pixel point.[br]
 ## When [param anchor] is (1, 1), get the object's bottom right pixel point.
 func get_local_point(anchor: Vector2) -> Vector2:
-	var footprint := Vector2(_cell_size * tile_size)
+	var footprint := Vector2(_cell_size * TILE_SIZE)
 	return Vector2(anchor.x * footprint.x, (anchor.y - 1.0) * footprint.y)
 
 #endregion
@@ -93,20 +78,20 @@ func _draw() -> void:
 	var grid_colour := _grid_colour()
 
 	for x in range(_cell_size.x + 1):
-		var line_x := x * tile_size.x
-		var line_y_end := -_cell_size.y * tile_size.y
+		var line_x := x * TILE_SIZE.x
+		var line_y_end := -_cell_size.y * TILE_SIZE.y
 		draw_line(
 			Vector2(line_x, 0), Vector2(line_x, line_y_end), grid_colour
 		)
 	for y in range(_cell_size.y + 1):
-		var line_x_end := _cell_size.x * tile_size.x
-		var line_y := (y - _cell_size.y) * tile_size.y
+		var line_x_end := _cell_size.x * TILE_SIZE.x
+		var line_y := (y - _cell_size.y) * TILE_SIZE.y
 		draw_line(
 			Vector2(0, line_y), Vector2(line_x_end, line_y), grid_colour
 		)
 
 	var origin_rect := Rect2(
-		Vector2(0, -_cell_size.y * tile_size.y), tile_size
+		Vector2(0, -_cell_size.y * TILE_SIZE.y), TILE_SIZE
 	)
 	draw_rect(origin_rect, _origin_colour(), false)
 
@@ -134,7 +119,7 @@ func get_rect_at_cell(cell: Vector2i) -> Rect2i:
 
 
 func _set_position(new_origin_cell: Vector2i) -> void:
-	position = (new_origin_cell + Vector2i(0, _cell_size.y)) * tile_size
+	position = (new_origin_cell + Vector2i(0, _cell_size.y)) * TILE_SIZE
 
 #region Internally used
 

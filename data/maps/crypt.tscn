@@ -25,38 +25,47 @@ y_sort_enabled = true
 [node name="WideDoor" parent="UseableObjects" unique_id=1888606765 instance=ExtResource("3_yqfnk")]
 position = Vector2(264, 240)
 origin_cell = Vector2i(22, 19)
+show_grid_in_game = Vector2i(2, 1)
 
 [node name="WideDoor2" parent="UseableObjects" unique_id=1674887727 instance=ExtResource("3_yqfnk")]
 position = Vector2(264, 252)
 origin_cell = Vector2i(22, 20)
+show_grid_in_game = Vector2i(2, 1)
 
 [node name="WideDoor3" parent="UseableObjects" unique_id=1802491254 instance=ExtResource("3_yqfnk")]
 position = Vector2(264, 264)
 origin_cell = Vector2i(22, 21)
+show_grid_in_game = Vector2i(2, 1)
 
 [node name="WideDoor4" parent="UseableObjects" unique_id=1159358005 instance=ExtResource("3_yqfnk")]
 position = Vector2(264, 276)
 origin_cell = Vector2i(22, 22)
+show_grid_in_game = Vector2i(2, 1)
 
 [node name="WideDoor5" parent="UseableObjects" unique_id=622384248 instance=ExtResource("3_yqfnk")]
 position = Vector2(264, 360)
 origin_cell = Vector2i(22, 29)
+show_grid_in_game = Vector2i(2, 1)
 
 [node name="Torch" parent="UseableObjects" unique_id=166040128 instance=ExtResource("4_ri764")]
 position = Vector2(480, 420)
 origin_cell = Vector2i(40, 34)
+show_grid_in_game = Vector2i(1, 1)
 
 [node name="Torch2" parent="UseableObjects" unique_id=1116844483 instance=ExtResource("4_ri764")]
 position = Vector2(60, 420)
 origin_cell = Vector2i(5, 34)
+show_grid_in_game = Vector2i(1, 1)
 
 [node name="Torch3" parent="UseableObjects" unique_id=494714636 instance=ExtResource("4_ri764")]
 position = Vector2(156, 312)
 origin_cell = Vector2i(13, 25)
+show_grid_in_game = Vector2i(1, 1)
 
 [node name="Torch4" parent="UseableObjects" unique_id=1772673023 instance=ExtResource("4_ri764")]
 position = Vector2(384, 312)
 origin_cell = Vector2i(32, 25)
+show_grid_in_game = Vector2i(1, 1)
 
 [node name="Actors" type="Node2D" parent="." unique_id=1266400508]
 y_sort_enabled = true

@@ -57,6 +57,5 @@ func _get_configuration_warnings() -> PackedStringArray:
 func create_useable_object() -> UseableObject:
 	var object := UseableObject.create_useable_object(data, state_index)
 	object.name = name
-	object.tile_size = tile_size
 	object.origin_cell = origin_cell
 	return object
