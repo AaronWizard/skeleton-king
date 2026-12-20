@@ -29,7 +29,6 @@ extends Node2D
 
 		if old_cell != origin_cell:
 			_origin_cell_changed(old_cell)
-			queue_redraw()
 
 
 ## The size in pixels of the grid cells the tile object is aligned to.
@@ -88,17 +87,19 @@ func _draw() -> void:
 	if not Engine.is_editor_hint() and not show_grid_in_game:
 		return
 
+	var grid_colour := _grid_colour()
+
 	for x in range(_cell_size.x + 1):
 		var line_x := x * tile_size.x
 		var line_y_end := -_cell_size.y * tile_size.y
 		draw_line(
-			Vector2(line_x, 0), Vector2(line_x, line_y_end), _grid_colour()
+			Vector2(line_x, 0), Vector2(line_x, line_y_end), grid_colour
 		)
 	for y in range(_cell_size.y + 1):
 		var line_x_end := _cell_size.x * tile_size.x
 		var line_y := (y - _cell_size.y) * tile_size.y
 		draw_line(
-			Vector2(0, line_y), Vector2(line_x_end, line_y), _grid_colour()
+			Vector2(0, line_y), Vector2(line_x_end, line_y), grid_colour
 		)
 
 	var origin_rect := Rect2(
