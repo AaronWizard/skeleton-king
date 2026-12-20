@@ -39,7 +39,7 @@ var current_state: UseableObjectState:
 		return result
 
 
-@onready var _sprite: Sprite2D = $Sprite
+@onready var _sprite: Sprite2D = $TileObjectAnchor/Sprite
 
 var _map_tracker := ParentMapTracker.new(self)
 
@@ -100,15 +100,3 @@ func use() -> bool:
 		state_index += 1
 		result = true
 	return result
-
-
-func _tile_size_changed() -> void:
-	if not is_node_ready():
-		await ready
-	_sprite.position = pixel_centre
-
-
-func _cell_size_changed() -> void:
-	if not is_node_ready():
-		await ready
-	_sprite.position = pixel_centre

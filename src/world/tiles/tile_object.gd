@@ -11,6 +11,9 @@ extends Node2D
 ## is its [b]top left[/b] cell. For the purposes of y-sorting, its true pixel
 ## position is at its [b]bottom left[/b].
 
+## Emitted when the object's cell size or tile size changes.
+signal dimensions_changed
+
 #region Exports
 
 @export_group("Position and size")
@@ -41,7 +44,7 @@ extends Node2D
 
 		_set_position(current_origin)
 		if old_size != tile_size:
-			_tile_size_changed()
+			dimensions_changed.emit()
 			queue_redraw()
 
 
@@ -70,13 +73,13 @@ var cell_rect: Rect2i:
 		return get_rect_at_cell(origin_cell)
 
 
-## The center of the tile object in pixels.
-var pixel_centre: Vector2:
-	get:
-		return Vector2(
-			(_cell_size.x * tile_size.x) / 2.0,
-			(-_cell_size.y * tile_size.y) / 2.0
-		)
+## Get a pixel point based on an anchor point scaled to the tile object's
+## dimensions.[br]
+## When [param anchor] is (0, 0), get the object's top left pixel point.[br]
+## When [param anchor] is (1, 1), get the object's bottom right pixel point.
+func get_local_point(anchor: Vector2) -> Vector2:
+	var footprint := Vector2(_cell_size * tile_size)
+	return Vector2(anchor.x * footprint.x, (anchor.y - 1.0) * footprint.y)
 
 #endregion
 
@@ -153,7 +156,7 @@ func _set_cell_size(size: Vector2i) -> void:
 	if old_size != _cell_size:
 		# Pixel position depends on cell size
 		_set_position(current_origin)
-		_cell_size_changed()
+		dimensions_changed.emit()
 		queue_redraw()
 
 #endregion Internally used
@@ -164,20 +167,6 @@ func _set_cell_size(size: Vector2i) -> void:
 ## [br]
 ## Can be overridden.
 func _origin_cell_changed(_old_cell: Vector2i) -> void:
-	pass
-
-
-## Called when the tile size changed.[br]
-## [br]
-## Can be overridden.
-func _tile_size_changed() -> void:
-	pass
-
-
-## Called after the width and height is changed.[br]
-## [br]
-## Can be overridden.
-func _cell_size_changed() -> void:
 	pass
 
 #endregion Size changes

@@ -4,19 +4,10 @@ extends RectTileObject
 
 signal moved
 
-@onready var _nw: Node2D = $NWSprite
-@onready var _ne: Node2D = $NESprite
-@onready var _se: Node2D = $SESprite
-@onready var _sw: Node2D = $SWSprite
-
 var _actor: Actor = null
 var _targeting_data: TargetingData = null
 
 var _send_move_events := false
-
-
-func _ready() -> void:
-	_position_corners()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -114,18 +105,3 @@ func _try_move_target(event: InputEvent) -> void:
 func _origin_cell_changed(_old_cell: Vector2i) -> void:
 	if _send_move_events:
 		moved.emit()
-
-
-func _tile_size_changed() -> void:
-	_position_corners()
-
-
-func _cell_size_changed() -> void:
-	_position_corners()
-
-
-func _position_corners() -> void:
-	_nw.position = cell_rect.size * Vector2i(0, -1) * tile_size
-	_ne.position = cell_rect.size * Vector2i(1, -1) * tile_size
-	_se.position = cell_rect.size * Vector2i(1,  0) * tile_size
-	_sw.position = Vector2.ZERO

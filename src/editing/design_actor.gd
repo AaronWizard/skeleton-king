@@ -31,10 +31,13 @@ var _sprite: Sprite2D
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		var anchor := TileObjectAnchor.new()
+		anchor.anchor = Vector2(0.5, 0.5)
+		add_child(anchor)
+		move_child(anchor, 0)
+
 		_sprite = Sprite2D.new()
-		_sprite.position = pixel_centre
-		add_child(_sprite)
-		move_child(_sprite, 0)
+		anchor.add_child(_sprite)
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -55,22 +58,6 @@ func create_actor() -> Actor:
 		actor.set_controller(controller)
 
 	return actor
-
-
-func _tile_size_changed() -> void:
-	_position_sprite()
-
-
-func _cell_size_changed() -> void:
-	_position_sprite()
-
-
-func _position_sprite() -> void:
-	if not Engine.is_editor_hint():
-		return
-	if not is_node_ready():
-		await ready
-	_sprite.position = pixel_centre
 
 
 func _grid_colour() -> Color:

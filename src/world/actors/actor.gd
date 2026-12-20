@@ -57,7 +57,7 @@ var _stats: Stats
 var _abilities := ActorAbilities.new(self)
 var _controller: ActorController
 
-@onready var _sprite: ActorSprite = $ActorSprite
+@onready var _sprite: ActorSprite = $TileObjectAnchor/ActorSprite
 @onready var _stamina_bar: Range = %StaminaBar
 
 
@@ -71,25 +71,17 @@ static func are_enemies(actor_a: Actor, actor_b: Actor) -> bool:
 	return (actor_a != actor_b) \
 			and (actor_a.data.faction != actor_b.data.faction)
 
-#region TileObject
+
+func _ready() -> void:
+	dimensions_changed.connect(
+		func():
+			_sprite.tile_size = tile_size
+	)
+
 
 func _origin_cell_changed(old_cell: Vector2i) -> void:
 	moved.emit(old_cell)
 
-
-func _tile_size_changed() -> void:
-	if not is_node_ready():
-		await ready
-	_sprite.position = pixel_centre
-	_sprite.tile_size = tile_size
-
-
-func _cell_size_changed() -> void:
-	if not is_node_ready():
-		await ready
-	_sprite.position = pixel_centre
-
-#endregion TileObject
 
 func set_controller(controller: ActorController) -> void:
 	if _controller == controller:
@@ -116,11 +108,7 @@ func _init_data() -> void:
 	if not is_node_ready():
 		await ready
 
-	_sprite.texture = null
-
 	_sprite.texture = data.sprite
-	_sprite.position = pixel_centre
-
 	_stats = Stats.new(data.base_stats)
 
 	_stamina_bar.max_value = stats.max_stamina

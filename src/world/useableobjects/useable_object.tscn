@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bj40j07ghclgb"]
 
 [ext_resource type="Script" uid="uid://dynjpgnnmynam" path="res://src/world/useableobjects/useable_object.gd" id="1_8h3d8"]
+[ext_resource type="Script" uid="uid://jlagvesqxxgy" path="res://src/world/tiles/tile_object_anchor.gd" id="2_e40uh"]
 
 [node name="UseableTile" type="Node2D" unique_id=913497018]
 position = Vector2(0, 12)
 script = ExtResource("1_8h3d8")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=838719855]
+[node name="TileObjectAnchor" type="Node2D" parent="." unique_id=1703831592]
 position = Vector2(6, -6)
+script = ExtResource("2_e40uh")
+metadata/_custom_type_script = "uid://jlagvesqxxgy"
+
+[node name="Sprite" type="Sprite2D" parent="TileObjectAnchor" unique_id=838719855]

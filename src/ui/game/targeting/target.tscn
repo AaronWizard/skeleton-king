@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rllhv05xvj5j"]
 
 [ext_resource type="Script" uid="uid://c8tdp346fycop" path="res://src/ui/game/targeting/target.gd" id="1_ya1ya"]
+[ext_resource type="Script" uid="uid://jlagvesqxxgy" path="res://src/world/tiles/tile_object_anchor.gd" id="2_poqdj"]
 [ext_resource type="Texture2D" uid="uid://bpee61ndrjo22" path="res://src/ui/game/targeting/target.png" id="2_tv6g6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bkyvd"]
@@ -30,7 +31,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("NWSprite:offset")
+tracks/0/path = NodePath("NWAnchor/NWSprite:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -42,7 +43,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("NESprite:offset")
+tracks/1/path = NodePath("NEAnchor/NESprite:offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -54,7 +55,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SESprite:offset")
+tracks/2/path = NodePath("SEAnchor/SESprite:offset")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -66,7 +67,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SWSprite:offset")
+tracks/3/path = NodePath("SWAnchor/SWSprite:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -83,7 +84,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("NWSprite:offset")
+tracks/0/path = NodePath("NWAnchor/NWSprite:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -95,7 +96,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("NESprite:offset")
+tracks/1/path = NodePath("NEAnchor/NESprite:offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -107,7 +108,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("SESprite:offset")
+tracks/2/path = NodePath("SEAnchor/SESprite:offset")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -119,7 +120,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("SWSprite:offset")
+tracks/3/path = NodePath("SWAnchor/SWSprite:offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -138,28 +139,47 @@ _data = {
 [node name="Target" type="Node2D" unique_id=1840973967]
 position = Vector2(0, 12)
 script = ExtResource("1_ya1ya")
-show_grid_in_game = Rect2i(0, 0, 0, 0)
 metadata/_custom_type_script = "uid://cur0e7bh4a3o5"
 
-[node name="NWSprite" type="Sprite2D" parent="." unique_id=1029228773]
+[node name="NWAnchor" type="Node2D" parent="." unique_id=345350401]
 position = Vector2(0, -12)
+script = ExtResource("2_poqdj")
+anchor = Vector2(0, 0)
+metadata/_custom_type_script = "uid://jlagvesqxxgy"
+
+[node name="NWSprite" type="Sprite2D" parent="NWAnchor" unique_id=1029228773]
 texture = SubResource("AtlasTexture_bkyvd")
 centered = false
 offset = Vector2(-2, -2)
 
-[node name="NESprite" type="Sprite2D" parent="." unique_id=2118624166]
+[node name="NEAnchor" type="Node2D" parent="." unique_id=1100019867]
 position = Vector2(12, -12)
+script = ExtResource("2_poqdj")
+anchor = Vector2(1, 0)
+metadata/_custom_type_script = "uid://jlagvesqxxgy"
+
+[node name="NESprite" type="Sprite2D" parent="NEAnchor" unique_id=2118624166]
 texture = SubResource("AtlasTexture_a6l0m")
 centered = false
 offset = Vector2(-3, -2)
 
-[node name="SESprite" type="Sprite2D" parent="." unique_id=1475057795]
+[node name="SEAnchor" type="Node2D" parent="." unique_id=1464348630]
 position = Vector2(12, 0)
+script = ExtResource("2_poqdj")
+anchor = Vector2(1, 1)
+metadata/_custom_type_script = "uid://jlagvesqxxgy"
+
+[node name="SESprite" type="Sprite2D" parent="SEAnchor" unique_id=1475057795]
 texture = SubResource("AtlasTexture_dx7vb")
 centered = false
 offset = Vector2(-3, -3)
 
-[node name="SWSprite" type="Sprite2D" parent="." unique_id=246256306]
+[node name="SWAnchor" type="Node2D" parent="." unique_id=438370465]
+script = ExtResource("2_poqdj")
+anchor = Vector2(0, 1)
+metadata/_custom_type_script = "uid://jlagvesqxxgy"
+
+[node name="SWSprite" type="Sprite2D" parent="SWAnchor" unique_id=246256306]
 texture = SubResource("AtlasTexture_bxkxi")
 centered = false
 offset = Vector2(-2, -3)
