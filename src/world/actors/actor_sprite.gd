@@ -12,13 +12,15 @@ enum Facing { EAST, WEST }
 enum StandardAnims {
 	MOVE_STEP,
 	ACTION_AIMED,
-	HIT_AIMED
+	HIT_AIMED,
+	DEATH_AIMED
 }
 
 const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 	StandardAnims.MOVE_STEP: &"move_step",
 	StandardAnims.ACTION_AIMED: &"action_aimed",
-	StandardAnims.HIT_AIMED: &"hit_aimed"
+	StandardAnims.HIT_AIMED: &"hit_aimed",
+	StandardAnims.DEATH_AIMED: &"death_aimed"
 }
 
 
@@ -91,10 +93,13 @@ func reset_offset() -> void:
 	_set_cell_offset()
 
 
-func play_standard_anim(anim: StandardAnims) -> void:
+func play_standard_anim(anim_info: AnimInfo) -> void:
 	_signal_anim_start()
 
-	_animation_player.play(_STANDARD_ANIMS[anim])
+	offset_distance = anim_info.offset_distance
+	offset_direction = anim_info.offset_direction
+
+	_animation_player.play(_STANDARD_ANIMS[anim_info.anim])
 	if _animation_player.is_playing():
 		await _animation_player.animation_finished
 
@@ -127,3 +132,15 @@ func _signal_anim_end() -> void:
 
 func _signal_action_frame() -> void:
 	action_frame_reached.emit()
+
+
+class AnimInfo:
+	var anim: StandardAnims
+	var offset_direction: Vector2
+	var offset_distance: float
+
+	func _init(p_anim: StandardAnims, p_offset_direction: Vector2,
+			p_offset_distance: float) -> void:
+		anim = p_anim
+		offset_direction = p_offset_direction
+		offset_distance = p_offset_distance

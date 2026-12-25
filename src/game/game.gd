@@ -92,7 +92,7 @@ func _load_map(map_data: DesignMap, player_spawn_marker: StringName) -> void:
 
 
 func _run() -> void:
-	while _player.stats.is_alive:
+	while _player.is_alive:
 		await _turn_clock.take_turn()
 		if _pending_exit:
 			await _switch_map()

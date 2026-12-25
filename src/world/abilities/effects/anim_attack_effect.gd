@@ -33,8 +33,10 @@ func _setup_and_start_animation(data: AbilityData) -> void:
 				data.target_actor.origin_cell - data.source_actor.origin_cell
 	else:
 		direction = data.target_cell - data.source_actor.origin_cell
-	data.source_actor.sprite.offset_direction = direction
 
 	data.source_actor.sprite.play_standard_anim(
-		ActorSprite.StandardAnims.ACTION_AIMED
+		ActorSprite.AnimInfo.new(
+			ActorSprite.StandardAnims.ACTION_AIMED,
+			direction, 0
+		)
 	)

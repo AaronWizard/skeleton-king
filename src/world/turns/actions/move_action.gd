@@ -21,8 +21,11 @@ func run() -> bool:
 
 	_actor.origin_cell = _next_cell
 
-	_actor.sprite.offset_direction = delta
-	_actor.sprite.offset_distance = -1
-	_actor.sprite.play_standard_anim(ActorSprite.StandardAnims.MOVE_STEP)
+	_actor.sprite.play_standard_anim(
+		ActorSprite.AnimInfo.new(
+			ActorSprite.StandardAnims.MOVE_STEP,
+			delta, -1
+		)
+	)
 
 	return true
