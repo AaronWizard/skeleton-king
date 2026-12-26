@@ -16,11 +16,6 @@ var actors: Array[Actor]:
 		return _actor_layer.actors
 
 
-var useable_objects: Array[UseableObject]:
-	get:
-		return _useable_object_layer.objects
-
-
 var animations_running: bool:
 	get:
 		return _animation_tracker.animations_running
@@ -40,7 +35,6 @@ var _map_events := MapEvents.new()
 var _animation_tracker := AnimationTracker.new()
 
 @onready var _terrain_layer: TerrainLayer = $TerrainLayer
-@onready var _useable_object_layer: UseableObjectLayer = $UseableObjectLayer
 @onready var _actor_layer: ActorLayer = $ActorLayer
 @onready var _exit_layer: ExitLayer = $ExitLayer
 @onready var _marker_layer: MarkerLayer = $MarkerLayer
@@ -59,8 +53,6 @@ func load_map(design_map: DesignMap) -> void:
 		_terrain_layer.add_child(tilemap)
 	_terrain_layer.update_dimensions()
 
-	for object in design_map.useable_objects:
-		_add_useable_object(object)
 	for actor in design_map.actors:
 		add_actor(actor, actor.origin_cell)
 
@@ -103,13 +95,11 @@ func get_actor_on_cell(cell: Vector2i) -> Actor:
 
 func actor_can_enter_cell(
 		actor: Actor, cell: Vector2i,
-		ignore_other_actors: bool, ignore_closed_doors: bool
+		ignore_other_actors: bool, _ignore_closed_doors: bool
 		) -> bool:
 	return _terrain_layer.actor_can_enter_cell(actor, cell) \
 		and _actor_layer.actor_can_enter_cell( \
-			actor, cell, ignore_other_actors) \
-		and _useable_object_layer.actor_can_enter_cell( \
-			actor, cell, ignore_closed_doors)
+			actor, cell, ignore_other_actors)
 
 
 func get_actors_in_rect(rect: Rect2i) -> Array[Actor]:
@@ -121,10 +111,6 @@ func get_actors_on_cells(cells: Array[Vector2i]) -> Array[Actor]:
 
 
 #endregion Actors
-
-func get_useable_object_on_cell(cell: Vector2i) -> UseableObject:
-	return _useable_object_layer.get_object_on_cell(cell)
-
 
 func get_terrain(cell: Vector2i) -> Terrain:
 	return _terrain_layer.get_terrain(cell)
@@ -153,13 +139,7 @@ func _clear() -> void:
 		actor.queue_free()
 
 	_clear_layer(_terrain_layer)
-	_clear_layer(_useable_object_layer)
 	_clear_layer(_marker_layer)
-
-
-func _add_useable_object(object: UseableObject) -> void:
-	_useable_object_layer.add_child(object)
-	object.set_map(self)
 
 
 static func _clear_layer(layer: Node) -> void:

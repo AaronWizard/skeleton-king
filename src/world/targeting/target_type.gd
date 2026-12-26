@@ -10,10 +10,5 @@ enum Type {
 	## The valid targets of an action with a target type of [enum ACTOR] are
 	## the origin cells of all actors overlapping the action's base target
 	## range.
-	ACTOR,
-	## The action's target is a useable object.[br]
-	## Like [enum ACTOR], the valid targets of an action with a target type of
-	## [enum OBJECT] are the origin cells of all useable objects overlapping the
-	## action's base target range.
-	OBJECT
+	ACTOR
 }

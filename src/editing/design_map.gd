@@ -6,7 +6,6 @@ extends Node2D
 ## A design version of a map for editing.
 
 const _LAYER_NAME_TERRAIN := "Terrain"
-const _LAYER_NAME_USEABLE_OBJECTS := "UseableObjects"
 const _LAYER_NAME_ACTORS := "Actors"
 const _LAYER_NAME_EXITS := "Exits"
 const _LAYER_NAME_MARKERS := "Markers"
@@ -16,17 +15,6 @@ var terrain: Array[TileMapLayer]:
 	get:
 		var result: Array[TileMapLayer] = []
 		result.assign(_get_layer_data(_LAYER_NAME_TERRAIN, "duplicate"))
-		return result
-
-
-var useable_objects: Array[UseableObject]:
-	get:
-		var result: Array[UseableObject] = []
-		result.assign(
-			_get_layer_data(
-				_LAYER_NAME_USEABLE_OBJECTS, "create_useable_object"
-			)
-		)
 		return result
 
 
@@ -54,10 +42,9 @@ var markers: Array[SquareTileObject]:
 func _ready() -> void:
 	y_sort_enabled = true
 	_init_node(_LAYER_NAME_TERRAIN, 0)
-	_init_node(_LAYER_NAME_USEABLE_OBJECTS, 1)
-	_init_node(_LAYER_NAME_ACTORS, 2)
-	_init_node(_LAYER_NAME_EXITS, 3)
-	_init_node(_LAYER_NAME_MARKERS, 4)
+	_init_node(_LAYER_NAME_ACTORS, 1)
+	_init_node(_LAYER_NAME_EXITS, 2)
+	_init_node(_LAYER_NAME_MARKERS, 3)
 	update_configuration_warnings()
 
 
@@ -65,7 +52,6 @@ func _get_configuration_warnings() -> PackedStringArray:
 	var result := PackedStringArray()
 
 	_check_layer(_LAYER_NAME_TERRAIN, "TileMapLayer", null, result)
-	_check_layer(_LAYER_NAME_USEABLE_OBJECTS, "", DesignUseableObject, result)
 	_check_layer(_LAYER_NAME_ACTORS, "", DesignActor, result)
 	_check_layer(_LAYER_NAME_EXITS, "", MapExit, result)
 	_check_layer(_LAYER_NAME_MARKERS, "", SquareTileObject, result)

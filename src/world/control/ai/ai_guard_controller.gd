@@ -39,7 +39,6 @@ var _yell_accepted := false
 
 #endregion State Data
 
-var _use_object_action_factory: UseObjectActionFactory = null
 var _state := _State.IDLE
 
 
@@ -47,7 +46,6 @@ func _ready() -> void:
 	actor.map_changed.connect(_on_map_changed)
 	if actor.map:
 		actor.map.events.custom_event_sent.connect(_on_map_custom_event_sent)
-	_use_object_action_factory = UseObjectActionFactory.new(actor)
 	_init_data()
 
 
@@ -294,13 +292,6 @@ func _clear_pending_yell() -> void:
 
 func _create_move_action(next_cell: Vector2i) -> TurnAction:
 	var actions: Array[TurnAction] = [ MoveAction.new(actor, next_cell) ]
-
-	var edge_cells := TileGeometry.adjacent_edge_cells(
-		actor.cell_rect,
-		Directions.dir_to_cardinal(next_cell - actor.origin_cell)
-	)
-	for cell in edge_cells:
-		actions.append(_use_object_action_factory.create_action(cell))
 
 	return CompositeTurnAction.new(actions)
 

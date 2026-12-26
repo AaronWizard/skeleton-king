@@ -50,9 +50,6 @@ func _process(_delta: float) -> void:
 
 	var possible_actions: Array[TurnAction] = [
 		MoveAction.new(player, next_cell),
-		UseObjectAction.new(
-			player.map.get_useable_object_on_cell(next_cell), player.map
-		)
 	]
 
 	var action := CompositeTurnAction.new(

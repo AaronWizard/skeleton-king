@@ -31,7 +31,6 @@ var map: Map:
 var _player: Actor
 
 var _turn_clock := TurnClock.new()
-var _interaction_tracker := InteractionTracker.new()
 
 var _pending_exit: MapExit
 
@@ -108,10 +107,7 @@ func _switch_map() -> void:
 
 
 func _start_player_turn() -> void:
-	_interaction_tracker.update(_player)
-	_game_ui.set_player_input_active(
-		_interaction_tracker.use_object_targeting_data
-	)
+	_game_ui.set_player_input_active()
 
 
 func _on_map_actor_added(actor: Actor) -> void:

@@ -8,8 +8,6 @@ enum _State {
 }
 
 const _ACTION_USE_NAME := "Use"
-const _ACTION_USE_TARGETING_CONFIG := preload("uid://d0vwau5s8b80u") \
-		as TargetingConfig
 
 @onready var _targeting_grid: TargetingGrid = $TargetingGrid
 @onready var _player_input: PlayerInput = $PlayerInput
@@ -21,8 +19,6 @@ var _player: Actor
 var _controller: PlayerController
 
 var _state := _State.TURN_RUNNING
-
-var _use_object_target_range: TargetingData = null
 
 var _targeted_action_factory: TargetedActionFactory = null
 
@@ -39,11 +35,8 @@ func set_player(player: Actor, controller: PlayerController) -> void:
 	_action_buttons.set_abilities(_player.abilities.all_abilities)
 
 
-func set_player_input_active(use_object_target_range: TargetingData) -> void:
-	_use_object_target_range = use_object_target_range
-	_action_buttons.can_use_objects = _use_object_target_range \
-			and not _use_object_target_range.valid_targets.is_empty()
-
+func set_player_input_active() -> void:
+	_action_buttons.can_use_objects = false
 	_set_state(_State.MOVE)
 
 
@@ -107,14 +100,6 @@ func _on_action_buttons_ability_selected(ability: Ability) -> void:
 		ability.name,
 		AbilityActionFactory.new(_player, ability),
 		ability.targeting_config.get_targeting_data(_player)
-	)
-
-
-func _on_action_buttons_use_object_selected() -> void:
-	_start_targeting(
-		_ACTION_USE_NAME,
-		UseObjectActionFactory.new(_player),
-		_ACTION_USE_TARGETING_CONFIG.get_targeting_data(_player)
 	)
 
 

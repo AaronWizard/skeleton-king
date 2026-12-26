@@ -42,10 +42,6 @@ func show_with_target_range(actor: Actor, targeting_data: TargetingData) \
 			cell_dimensions = Vector2i(
 				other_actor.cell_length, other_actor.cell_length
 			)
-		TargetType.Type.OBJECT:
-			var object := _actor.map.get_useable_object_on_cell(origin_cell)
-			assert(object)
-			cell_dimensions = object.cell_dimensions
 		_:
 			cell_dimensions = Vector2i.ONE
 
