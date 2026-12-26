@@ -12,7 +12,7 @@ func run(data: AbilityData) -> void:
 	await data.target_actor.take_damage(
 		damage_info,
 		ActorSprite.StandardAnims.HIT_AIMED,
-		ActorSprite.StandardAnims.HIT_AIMED
+		ActorSprite.StandardAnims.DEATH_AIMED
 	)
 
 

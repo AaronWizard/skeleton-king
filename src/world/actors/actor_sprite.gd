@@ -2,13 +2,23 @@
 class_name ActorSprite
 extends Node2D
 
+## An actor's sprite.
+##
+## An actor's sprite. Has the sprite texture, facing, and a set of animations.
+
+## Animation has started.
 signal animation_started
+## Animation has finished.
 signal animation_finished
 
+## When the action animation is playing, emitted when the animation has reached
+## its "hit" frame.
 signal action_frame_reached
 
+## The the possible facings for an actor sprite.
 enum Facing { EAST, WEST }
 
+## The set of built-in animations.
 enum StandardAnims {
 	MOVE_STEP,
 	ACTION_AIMED,
@@ -24,6 +34,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 }
 
 
+## The sprite texture.
 @export var texture: Texture2D:
 	get:
 		if not is_node_ready():
@@ -35,6 +46,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_sprite.texture = value
 
 
+## The sprite's current facing.
 @export var facing: Facing:
 	get:
 		if not is_node_ready():
@@ -49,6 +61,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_sprite.flip_h = value == Facing.WEST
 
 
+## The sprite's offset from its origin in cells.
 @export var cell_offset: Vector2:
 	get:
 		return _offset_direction * _offset_distance
@@ -58,6 +71,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_set_cell_offset()
 
 
+## The normalized vector from the sprite's origin to its current offset.
 @export var offset_direction: Vector2:
 	get:
 		return _offset_direction
@@ -66,6 +80,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_set_cell_offset()
 
 
+## The distance between the sprite's origin and its current offset in cells.
 @export var offset_distance: float:
 	get:
 		return _offset_distance
@@ -74,6 +89,7 @@ const _STANDARD_ANIMS: Dictionary[StandardAnims, StringName] = {
 		_set_cell_offset()
 
 
+## True if an animation is playing.
 var animation_playing: bool:
 	get:
 		return _animation_playing
@@ -87,12 +103,14 @@ var _animation_playing := false
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 
 
+## Resets the sprite's offset to its origin.
 func reset_offset() -> void:
 	_offset_direction = Vector2.ZERO
 	_offset_distance = 0.0
 	_set_cell_offset()
 
 
+## Play a standard animation.
 func play_standard_anim(anim_info: AnimInfo) -> void:
 	_signal_anim_start()
 
