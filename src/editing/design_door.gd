@@ -31,6 +31,7 @@ func _ready() -> void:
 
 		_sprite = Sprite2D.new()
 		anchor.add_child(_sprite)
+	_update_data()
 
 
 func _get_configuration_warnings() -> PackedStringArray:
