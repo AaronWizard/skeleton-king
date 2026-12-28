@@ -37,6 +37,9 @@ origin_cell = Vector2i(48, 10)
 position = Vector2(600, 156)
 origin_cell = Vector2i(50, 12)
 
+[node name="Doors" type="Node2D" parent="." unique_id=1053405584]
+y_sort_enabled = true
+
 [node name="Exits" type="Node2D" parent="." unique_id=693645613]
 y_sort_enabled = true
 

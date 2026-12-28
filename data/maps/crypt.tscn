@@ -20,6 +20,9 @@ tile_set = ExtResource("2_igwgs")
 [node name="Actors" type="Node2D" parent="." unique_id=1266400508]
 y_sort_enabled = true
 
+[node name="Doors" type="Node2D" parent="." unique_id=1529405728]
+y_sort_enabled = true
+
 [node name="Exits" type="Node2D" parent="." unique_id=588309783]
 y_sort_enabled = true
 

@@ -7,6 +7,7 @@ extends Node2D
 
 const _LAYER_NAME_TERRAIN := "Terrain"
 const _LAYER_NAME_ACTORS := "Actors"
+const _LAYER_NAME_DOORS := "Doors"
 const _LAYER_NAME_EXITS := "Exits"
 const _LAYER_NAME_MARKERS := "Markers"
 
@@ -22,6 +23,13 @@ var actors: Array[Actor]:
 	get:
 		var result: Array[Actor] = []
 		result.assign(_get_layer_data(_LAYER_NAME_ACTORS, "create_actor"))
+		return result
+
+
+var doors: Array[Door]:
+	get:
+		var result: Array[Door] = []
+		result.assign(_get_layer_data(_LAYER_NAME_DOORS, "create_door"))
 		return result
 
 
@@ -43,8 +51,9 @@ func _ready() -> void:
 	y_sort_enabled = true
 	_init_node(_LAYER_NAME_TERRAIN, 0)
 	_init_node(_LAYER_NAME_ACTORS, 1)
-	_init_node(_LAYER_NAME_EXITS, 2)
-	_init_node(_LAYER_NAME_MARKERS, 3)
+	_init_node(_LAYER_NAME_DOORS, 2)
+	_init_node(_LAYER_NAME_EXITS, 3)
+	_init_node(_LAYER_NAME_MARKERS, 4)
 	update_configuration_warnings()
 
 
@@ -53,6 +62,7 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 	_check_layer(_LAYER_NAME_TERRAIN, "TileMapLayer", null, result)
 	_check_layer(_LAYER_NAME_ACTORS, "", DesignActor, result)
+	_check_layer(_LAYER_NAME_DOORS, "", DesignDoor, result)
 	_check_layer(_LAYER_NAME_EXITS, "", MapExit, result)
 	_check_layer(_LAYER_NAME_MARKERS, "", SquareTileObject, result)
 
