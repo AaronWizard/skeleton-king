@@ -13,7 +13,9 @@ signal animations_finished
 
 var actors: Array[Actor]:
 	get:
-		return _actor_layer.actors
+		var result: Array[Actor] = []
+		result.assign(_actor_layer.get_children())
+		return result
 
 
 var animations_running: bool:
@@ -35,9 +37,9 @@ var _map_events := MapEvents.new()
 var _animation_tracker := AnimationTracker.new()
 
 @onready var _terrain_layer: TerrainLayer = $TerrainLayer
-@onready var _actor_layer: ActorLayer = $ActorLayer
-@onready var _exit_layer: ExitLayer = $ExitLayer
-@onready var _marker_layer: MarkerLayer = $MarkerLayer
+@onready var _actor_layer: TileObjectLayer = $ActorLayer
+@onready var _exit_layer: TileObjectLayer = $ExitLayer
+@onready var _marker_layer: TileObjectLayer = $MarkerLayer
 
 
 func _ready() -> void:
@@ -90,24 +92,31 @@ func remove_actor(actor: Actor) -> void:
 
 
 func get_actor_on_cell(cell: Vector2i) -> Actor:
-	return _actor_layer.get_actor_on_cell(cell)
+	return _actor_layer.get_object_on_cell(cell) as Actor
 
 
 func actor_can_enter_cell(
 		actor: Actor, cell: Vector2i,
 		ignore_other_actors: bool, _ignore_closed_doors: bool
 		) -> bool:
-	return _terrain_layer.actor_can_enter_cell(actor, cell) \
-		and _actor_layer.actor_can_enter_cell( \
-			actor, cell, ignore_other_actors)
+	if not _terrain_layer.actor_can_enter_cell(actor, cell):
+		return false
+	elif ignore_other_actors:
+		return true
+	else:
+		return not _actor_layer.object_would_overlap_others_at_cell(actor, cell)
 
 
 func get_actors_in_rect(rect: Rect2i) -> Array[Actor]:
-	return _actor_layer.get_actors_in_rect(rect)
+	var result: Array[Actor] = []
+	result.assign(_actor_layer.get_objects_in_rect(rect))
+	return result
 
 
 func get_actors_on_cells(cells: Array[Vector2i]) -> Array[Actor]:
-	return _actor_layer.get_actors_on_cells(cells)
+	var result: Array[Actor] = []
+	result.assign(_actor_layer.get_objects_on_cells(cells))
+	return result
 
 
 #endregion Actors
@@ -118,18 +127,20 @@ func get_terrain(cell: Vector2i) -> Terrain:
 #region Exits
 
 func get_exit(rect: Rect2i) -> MapExit:
-	return _exit_layer.get_overlapping_exit(rect)
+	var exits := _exit_layer.get_objects_in_rect(rect)
+	return exits.front() as MapExit if not exits.is_empty() else null
 
 #endregion
 
 #region Markers
 
 func has_marker(marker_name: StringName) -> bool:
-	return _marker_layer.has_marker(marker_name)
+	return _marker_layer.has_node(NodePath(marker_name))
 
 
 func get_marker_cell(marker_name: StringName) -> Vector2i:
-	return _marker_layer.get_marker_cell(marker_name)
+	var marker := _marker_layer.get_node(NodePath(marker_name)) as TileObject
+	return marker.origin_cell if marker else Vector2i.ONE
 
 #endregion Markers
 

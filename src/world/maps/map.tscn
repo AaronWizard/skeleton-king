@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddngxknvol701" path="res://src/world/maps/map.gd" id="1_clcws"]
 [ext_resource type="Script" uid="uid://cxjaa0s8oga6x" path="res://src/world/maps/layers/terrain_layer.gd" id="2_bwu8q"]
-[ext_resource type="Script" uid="uid://dnc3rteg2x6ek" path="res://src/world/maps/layers/actor_layer.gd" id="2_ohcw0"]
-[ext_resource type="Script" uid="uid://c5yudwu3vhxlj" path="res://src/world/maps/layers/marker_layer.gd" id="5_mltjh"]
-[ext_resource type="Script" uid="uid://crsorrc41vgnd" path="res://src/world/maps/layers/exit_layer.gd" id="5_ncje2"]
+[ext_resource type="Script" uid="uid://uckcpcewb2eo" path="res://src/world/maps/layers/tile_object_layer.gd" id="3_lbjay"]
 
 [node name="Map" type="Node2D" unique_id=40614857]
 script = ExtResource("1_clcws")
@@ -13,12 +11,15 @@ script = ExtResource("1_clcws")
 y_sort_enabled = true
 script = ExtResource("2_bwu8q")
 
-[node name="ActorLayer" type="Node2D" parent="." unique_id=453958471]
+[node name="ActorLayer" type="Node2D" parent="." unique_id=1943286072]
 y_sort_enabled = true
-script = ExtResource("2_ohcw0")
+script = ExtResource("3_lbjay")
+metadata/_custom_type_script = "uid://uckcpcewb2eo"
 
-[node name="ExitLayer" type="Node2D" parent="." unique_id=1064688095]
-script = ExtResource("5_ncje2")
+[node name="ExitLayer" type="Node2D" parent="." unique_id=1079567884]
+script = ExtResource("3_lbjay")
+metadata/_custom_type_script = "uid://uckcpcewb2eo"
 
-[node name="MarkerLayer" type="Node2D" parent="." unique_id=2092054581]
-script = ExtResource("5_mltjh")
+[node name="MarkerLayer" type="Node2D" parent="." unique_id=33705928]
+script = ExtResource("3_lbjay")
+metadata/_custom_type_script = "uid://uckcpcewb2eo"
