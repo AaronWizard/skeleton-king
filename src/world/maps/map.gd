@@ -38,6 +38,7 @@ var _animation_tracker := AnimationTracker.new()
 
 @onready var _terrain_layer: TerrainLayer = $TerrainLayer
 @onready var _actor_layer: TileObjectLayer = $ActorLayer
+@onready var _door_layer: TileObjectLayer = $DoorLayer
 @onready var _exit_layer: TileObjectLayer = $ExitLayer
 @onready var _marker_layer: TileObjectLayer = $MarkerLayer
 
@@ -58,6 +59,8 @@ func load_map(design_map: DesignMap) -> void:
 	for actor in design_map.actors:
 		add_actor(actor, actor.origin_cell)
 
+	for door in design_map.doors:
+		_door_layer.add_child(door)
 	for exit in design_map.exits:
 		_exit_layer.add_child(exit)
 	for marker in design_map.markers:
@@ -101,10 +104,17 @@ func actor_can_enter_cell(
 		) -> bool:
 	if not _terrain_layer.actor_can_enter_cell(actor, cell):
 		return false
-	elif ignore_other_actors:
+	if ignore_other_actors:
 		return true
-	else:
-		return not _actor_layer.object_would_overlap_others_at_cell(actor, cell)
+	if _actor_layer.object_would_overlap_others_at_cell(actor, cell):
+		return false
+
+	var doors := _door_layer.get_objects_in_rect(actor.get_rect_at_cell(cell))
+	for d: Door in doors:
+		if d.blocks_move:
+			return false
+
+	return true
 
 
 func get_actors_in_rect(rect: Rect2i) -> Array[Actor]:

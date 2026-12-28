@@ -16,6 +16,10 @@ y_sort_enabled = true
 script = ExtResource("3_lbjay")
 metadata/_custom_type_script = "uid://uckcpcewb2eo"
 
+[node name="DoorLayer" type="Node2D" parent="." unique_id=1789828719]
+script = ExtResource("3_lbjay")
+metadata/_custom_type_script = "uid://uckcpcewb2eo"
+
 [node name="ExitLayer" type="Node2D" parent="." unique_id=1079567884]
 script = ExtResource("3_lbjay")
 metadata/_custom_type_script = "uid://uckcpcewb2eo"
