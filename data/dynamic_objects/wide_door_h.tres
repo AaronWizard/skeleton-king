@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DynamicObjectData" format=3 uid="uid://bp7my2h362wiv"]
+
+[ext_resource type="Script" uid="uid://bwcuxjdp5sh8l" path="res://src/world/dynamic_objects/dynamic_object_data.gd" id="1_ofj4t"]
+[ext_resource type="Script" uid="uid://cw8mmx1ycajdn" path="res://src/world/dynamic_objects/dynamic_object_state.gd" id="2_cwkir"]
+[ext_resource type="Texture2D" uid="uid://cv3ckxg7uiad" path="res://data/dynamic_objects/objects.png" id="3_ik31a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qc1jx"]
+atlas = ExtResource("3_ik31a")
+region = Rect2(0, 24, 24, 12)
+
+[sub_resource type="Resource" id="Resource_cwkir"]
+script = ExtResource("2_cwkir")
+sprite = SubResource("AtlasTexture_qc1jx")
+metadata/_custom_type_script = "uid://cw8mmx1ycajdn"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nsrd"]
+atlas = ExtResource("3_ik31a")
+region = Rect2(0, 12, 24, 12)
+
+[sub_resource type="Resource" id="Resource_fsd88"]
+script = ExtResource("2_cwkir")
+sprite = SubResource("AtlasTexture_0nsrd")
+blocks_move = true
+blocks_sight = true
+metadata/_custom_type_script = "uid://cw8mmx1ycajdn"
+
+[resource]
+script = ExtResource("1_ofj4t")
+state_on = SubResource("Resource_fsd88")
+state_off = SubResource("Resource_cwkir")
+size = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://bwcuxjdp5sh8l"
