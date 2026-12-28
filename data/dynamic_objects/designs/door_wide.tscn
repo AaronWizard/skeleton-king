@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d2p34skeu7co4"]
+
+[ext_resource type="Script" uid="uid://cnaxwgyq736va" path="res://src/editing/design_door.gd" id="1_0d0ly"]
+[ext_resource type="Resource" uid="uid://bp7my2h362wiv" path="res://data/dynamic_objects/data/wide_door_h.tres" id="2_xpu27"]
+
+[node name="DoorWide" type="Node2D" unique_id=76005512]
+position = Vector2(0, 12)
+script = ExtResource("1_0d0ly")
+data = ExtResource("2_xpu27")
+cell_dimensions = Vector2i(2, 1)
+metadata/_custom_type_script = "uid://cnaxwgyq736va"
