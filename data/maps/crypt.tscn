@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dpfbol1adcken" path="res://src/editing/design_map.gd" id="1_by7rt"]
 [ext_resource type="TileSet" uid="uid://bdp5lyg86iw6n" path="res://data/terrain/terrain_tileset.tres" id="2_igwgs"]
+[ext_resource type="PackedScene" uid="uid://d2p34skeu7co4" path="res://data/dynamic_objects/designs/door_wide.tscn" id="3_ri764"]
+[ext_resource type="PackedScene" uid="uid://btmr8oq0wm84w" path="res://data/dynamic_objects/designs/door_tall.tscn" id="4_bol2m"]
 [ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="5_ri764"]
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="7_772ma"]
 
@@ -22,6 +24,64 @@ y_sort_enabled = true
 
 [node name="Doors" type="Node2D" parent="." unique_id=1529405728]
 y_sort_enabled = true
+
+[node name="BossDoor4" parent="Doors" unique_id=76005512 instance=ExtResource("3_ri764")]
+position = Vector2(264, 240)
+is_locked = true
+origin_cell = Vector2i(22, 19)
+
+[node name="BossDoor3" parent="Doors" unique_id=352684781 instance=ExtResource("3_ri764")]
+position = Vector2(264, 252)
+is_locked = true
+origin_cell = Vector2i(22, 20)
+
+[node name="BossDoor2" parent="Doors" unique_id=748762768 instance=ExtResource("3_ri764")]
+position = Vector2(264, 264)
+is_locked = true
+origin_cell = Vector2i(22, 21)
+
+[node name="BossDoor1" parent="Doors" unique_id=1713287930 instance=ExtResource("3_ri764")]
+position = Vector2(264, 276)
+is_locked = true
+origin_cell = Vector2i(22, 22)
+
+[node name="PreBossDoor" parent="Doors" unique_id=1362808477 instance=ExtResource("3_ri764")]
+position = Vector2(264, 360)
+origin_cell = Vector2i(22, 29)
+
+[node name="DoorLeftEnd" parent="Doors" unique_id=1334039260 instance=ExtResource("4_bol2m")]
+position = Vector2(204, 397)
+is_locked = true
+origin_cell = Vector2i(17, 31)
+
+[node name="DoorRightEnd" parent="Doors" unique_id=2086094474 instance=ExtResource("4_bol2m")]
+position = Vector2(336, 396)
+is_locked = true
+origin_cell = Vector2i(28, 31)
+
+[node name="DoorLeftTrapS" parent="Doors" unique_id=1976699964 instance=ExtResource("3_ri764")]
+position = Vector2(60, 480)
+is_closed = false
+is_locked = true
+origin_cell = Vector2i(5, 39)
+
+[node name="DoorLeftTrapE" parent="Doors" unique_id=2037182362 instance=ExtResource("4_bol2m")]
+position = Vector2(120, 396)
+is_closed = false
+is_locked = true
+origin_cell = Vector2i(10, 31)
+
+[node name="DoorRightTrapS" parent="Doors" unique_id=793617220 instance=ExtResource("3_ri764")]
+position = Vector2(468, 480)
+is_closed = false
+is_locked = true
+origin_cell = Vector2i(39, 39)
+
+[node name="DoorRightTrapW" parent="Doors" unique_id=2095880830 instance=ExtResource("4_bol2m")]
+position = Vector2(420, 396)
+is_closed = false
+is_locked = true
+origin_cell = Vector2i(35, 31)
 
 [node name="Exits" type="Node2D" parent="." unique_id=588309783]
 y_sort_enabled = true

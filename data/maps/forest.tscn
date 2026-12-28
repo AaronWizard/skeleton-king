@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpfbol1adcken" path="res://src/editing/design_map.gd" id="1_tj7cq"]
 [ext_resource type="TileSet" uid="uid://bdp5lyg86iw6n" path="res://data/terrain/terrain_tileset.tres" id="2_djkcj"]
+[ext_resource type="PackedScene" uid="uid://d2p34skeu7co4" path="res://data/dynamic_objects/designs/door_wide.tscn" id="4_pieup"]
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="5_cspjw"]
 [ext_resource type="PackedScene" uid="uid://mpmyg8s0e4mx" path="res://data/actors/designs/skeleton_fighter.tscn" id="5_pieup"]
 [ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="6_sm5yx"]
@@ -39,6 +40,11 @@ origin_cell = Vector2i(50, 12)
 
 [node name="Doors" type="Node2D" parent="." unique_id=1053405584]
 y_sort_enabled = true
+
+[node name="CryptDoor" parent="Doors" unique_id=76005512 instance=ExtResource("4_pieup")]
+position = Vector2(552, 84)
+is_locked = true
+origin_cell = Vector2i(46, 6)
 
 [node name="Exits" type="Node2D" parent="." unique_id=693645613]
 y_sort_enabled = true
