@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d2p34skeu7co4" path="res://data/dynamic_objects/designs/door_wide.tscn" id="4_pieup"]
 [ext_resource type="Script" uid="uid://cwbs47ncovgtb" path="res://src/world/tiles/square_tile_object.gd" id="5_cspjw"]
 [ext_resource type="PackedScene" uid="uid://mpmyg8s0e4mx" path="res://data/actors/designs/skeleton_fighter.tscn" id="5_pieup"]
+[ext_resource type="PackedScene" uid="uid://sbrax0yho0ml" path="res://data/dynamic_objects/designs/grate.tscn" id="5_sm5yx"]
 [ext_resource type="Script" uid="uid://dr64nqci3ifhy" path="res://src/world/maps/map_exit.gd" id="6_sm5yx"]
 
 [node name="Forest" type="Node2D" unique_id=988119223]
@@ -40,6 +41,14 @@ origin_cell = Vector2i(50, 12)
 
 [node name="Doors" type="Node2D" parent="." unique_id=1053405584]
 y_sort_enabled = true
+
+[node name="Grate" parent="Doors" unique_id=1960364422 instance=ExtResource("5_sm5yx")]
+position = Vector2(552, 216)
+origin_cell = Vector2i(46, 17)
+
+[node name="Grate2" parent="Doors" unique_id=1443520 instance=ExtResource("5_sm5yx")]
+position = Vector2(564, 216)
+origin_cell = Vector2i(47, 17)
 
 [node name="CryptDoor" parent="Doors" unique_id=76005512 instance=ExtResource("4_pieup")]
 position = Vector2(552, 84)

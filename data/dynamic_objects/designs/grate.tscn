@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://sbrax0yho0ml"]
+
+[ext_resource type="Script" uid="uid://cnaxwgyq736va" path="res://src/editing/design_door.gd" id="1_li6mh"]
+[ext_resource type="Resource" uid="uid://c3yciy0kaqiy0" path="res://data/dynamic_objects/data/grate.tres" id="2_oyjfs"]
+
+[node name="Grate" type="Node2D" unique_id=1960364422]
+position = Vector2(0, 12)
+script = ExtResource("1_li6mh")
+data = ExtResource("2_oyjfs")
+metadata/_custom_type_script = "uid://cnaxwgyq736va"
