@@ -1,7 +1,7 @@
 @icon("uid://qd00bs8lhyes")
 @tool
 class_name DesignActor
-extends SquareTileObject
+extends DesignTileObject
 
 ## A design version of an actor for placing in [DesignMap] scenes while creating
 ## levels.
@@ -10,34 +10,11 @@ extends SquareTileObject
 @export var data: ActorData:
 	set(value):
 		data = value
-
-		if not Engine.is_editor_hint():
-			return
-		if not is_node_ready():
-			await ready
-
-		if data:
-			cell_length = data.size
-			_sprite.texture = data.sprite
-		else:
-			cell_length = 1
-			_sprite.texture = null
+		_update_sprite()
+		_set_cell_size(Vector2i(data.size, data.size) if data else Vector2i.ONE)
 
 
 @export var controller_scene: PackedScene
-
-var _sprite: Sprite2D
-
-
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		var anchor := TileObjectAnchor.new()
-		anchor.anchor = Vector2(0.5, 0.5)
-		add_child(anchor)
-		move_child(anchor, 0)
-
-		_sprite = Sprite2D.new()
-		anchor.add_child(_sprite)
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -57,6 +34,10 @@ func create_actor() -> Actor:
 		actor.set_controller(controller)
 
 	return actor
+
+
+func _get_sprite_texture() -> Texture2D:
+	return data.sprite if data else null
 
 
 func _grid_colour() -> Color:

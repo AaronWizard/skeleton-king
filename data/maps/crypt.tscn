@@ -47,10 +47,11 @@ origin_cell = Vector2i(22, 22)
 
 [node name="PreBossDoor" parent="Doors" unique_id=1362808477 instance=ExtResource("3_ri764")]
 position = Vector2(264, 360)
+is_locked = true
 origin_cell = Vector2i(22, 29)
 
 [node name="DoorLeftEnd" parent="Doors" unique_id=1334039260 instance=ExtResource("4_bol2m")]
-position = Vector2(204, 397)
+position = Vector2(204, 396)
 is_locked = true
 origin_cell = Vector2i(17, 31)
 

@@ -4,8 +4,8 @@
 [ext_resource type="Resource" uid="uid://dpvxi1mwohrw8" path="res://data/dynamic_objects/data/wide_door_v.tres" id="2_hctcg"]
 
 [node name="DoorTall" type="Node2D" unique_id=1334039260]
-position = Vector2(0, 24)
+position = Vector2(0, 36)
 script = ExtResource("1_ys7cu")
 data = ExtResource("2_hctcg")
-cell_dimensions = Vector2i(1, 2)
+origin_cell = Vector2i(0, 1)
 metadata/_custom_type_script = "uid://cnaxwgyq736va"

@@ -1,37 +1,23 @@
 @icon("uid://be6muuqddenou")
 @tool
 class_name DesignDoor
-extends RectTileObject
+extends DesignTileObject
 
 
 @export var data: DynamicObjectData:
 	set(value):
 		data = value
-		_update_data()
+		_update_sprite()
+		_set_cell_size(data.size if data else Vector2i.ONE)
 
 
 @export var is_closed := true:
 	set(value):
 		is_closed = value
-		_update_data()
+		_update_sprite()
 
 
 @export var is_locked = false
-
-
-var _sprite: Sprite2D
-
-
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		var anchor := TileObjectAnchor.new()
-		anchor.anchor = Vector2(0.5, 0.5)
-		add_child(anchor)
-		move_child(anchor, 0)
-
-		_sprite = Sprite2D.new()
-		anchor.add_child(_sprite)
-	_update_data()
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -52,12 +38,8 @@ func create_door() -> Door:
 	return door
 
 
-func _update_data() -> void:
-	if not is_node_ready():
-		return
-
-	_sprite.texture = data.get_state(is_closed).sprite if data else null
-	cell_dimensions = data.size if data else Vector2i.ONE
+func _get_sprite_texture() -> Texture2D:
+	return data.get_state(is_closed).sprite if data else null
 
 
 func _grid_colour() -> Color:
