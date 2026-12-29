@@ -28,7 +28,7 @@ const _DOOR_SCENE := preload("uid://b4whngebmcwo7")
 
 var blocks_move: bool:
 	get:
-		return data.get_state(is_closed).blocks_move if data else false
+		return is_closed # TODO: Figure out what goes in DynamicObjectData
 
 
 var blocks_sight: bool:
@@ -44,6 +44,12 @@ static func create_door(p_data: DynamicObjectData) -> Door:
 
 func _ready() -> void:
 	_update_data()
+
+
+func try_use() -> bool:
+	var old_is_closed := is_closed
+	is_closed = not is_closed
+	return is_closed != old_is_closed
 
 
 func _update_data() -> void:
