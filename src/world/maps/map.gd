@@ -134,7 +134,10 @@ func get_actors_on_cells(cells: Array[Vector2i]) -> Array[Actor]:
 func get_terrain(cell: Vector2i) -> Terrain:
 	return _terrain_layer.get_terrain(cell)
 
-#region Exits
+
+func get_door(cell: Vector2i) -> Door:
+	return _door_layer.get_object_on_cell(cell) as Door
+
 
 func get_exit(rect: Rect2i) -> MapExit:
 	var exits := _exit_layer.get_objects_in_rect(rect)
